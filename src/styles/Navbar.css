@@ -20,10 +20,14 @@
     }
 
     .hamburger {
-        display: block
+        display: block;
     }
 
     .mobileItem{
         display: block;
+    }
+
+    .nav_items{
+        display:block;
     }
 }
