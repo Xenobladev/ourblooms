@@ -5,6 +5,9 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Login from './pages/Login.jsx'
+import Signup from './pages/Signup.jsx'
+import ForgotPassword from './pages/ForgotPassword.jsx'
+import '../supabase/supabase.js'
 
 function App() {
   return (
@@ -14,7 +17,9 @@ function App() {
         <Route path="/" element ={<Home />}/>
         <Route path="/about" element ={<About />}/>
         <Route path="/gallery" element ={<Gallery />}/>
-        <Route path="/signup" element ={<Login />}/>
+        <Route path="/login" element ={<Login />}/>
+        <Route path="/signup" element ={<Signup />}/>
+        <Route path="/forgotpassword" element ={<ForgotPassword />}/>
       </Routes>
     </>
   );

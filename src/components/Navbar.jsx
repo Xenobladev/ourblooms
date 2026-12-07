@@ -16,7 +16,8 @@ function Navbar (){
                 <NavLink to="/">Home</NavLink>
                 <NavLink to="/about">About</NavLink>
                 <NavLink to="/gallery">Gallery</NavLink>
-                <NavLink to="/signup">Login/Sign up</NavLink>
+                <NavLink to="/signup">Sign up</NavLink>
+                <NavLink to="/login">Login</NavLink>
             </div>
         </nav>
     )
