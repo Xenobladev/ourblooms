@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:start": "(sudo iptables-legacy -C FORWARD -i br-+ -j ACCEPT 2>/dev/null || (sudo iptables-legacy -I FORWARD -i br-+ -j ACCEPT && sudo iptables-legacy -I FORWARD -o br-+ -j ACCEPT)) && supabase start",
+    "db:stop": "supabase stop"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

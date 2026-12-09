@@ -72,5 +72,10 @@ label {
 }
 
 .heading1{
-    color: BAB693;
+    color: #BAB693;
+}
+
+.server-error {
+  margin: 16px 0 0;
+  text-align: center;
 }
