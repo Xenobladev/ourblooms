@@ -1,10 +1,37 @@
 import styles from '../styles/Login.module.css'
 import {useState} from 'react'
 import { Link } from "react-router"
+import { supabase } from '/supabase/supabase.js'
 
 function Login () {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+
+    const canSubmit =
+        email.trim() !== '' &&
+        password.length >= 6
+        const [message, setMessage] = useState('')
+        const [isLoading, setIsLoading] = useState(false)
+        const { user, loading } = useAuth()
+        const navigate = useNavigate()
+        if (loading) return <main className=""><p>Loading…</p></main>
+        if (user) return <Navigate to="/account" replace />
+
+        async function handleSubmit(event) {
+            event.preventDefault()
+            setMessage('')
+            setIsLoading(true)
+            try {
+            const { error } = await logIn(email.trim(), password)
+            if (error) setMessage('Incorrect email or password.')
+            else navigate('/account')
+            } catch {
+            setMessage('Incorrect email or password.')
+            } finally {
+            setIsLoading(false)
+            }
+        }
+
 
     return(
         <div className = {styles.bg}>
@@ -16,7 +43,7 @@ function Login () {
                         <input className = {styles.logininput} 
                             id="email"
                             name = "Email"
-                            type="text"
+                            type="email"
                             placeholder="you@example.com"
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
@@ -33,7 +60,7 @@ function Login () {
                         <div className = {styles.stuff}>
                             <Link to="/forgotpassword">Forgot your password?</Link>
                             <Link to="/signup">Don't have an account? Sign up</Link>
-                            <button className = {styles.loginbutton}>Login</button>
+                            <Link to="/account"><button className = {styles.loginbutton}>Login</button></Link>
                         </div>
                     </form>
                 </div>
