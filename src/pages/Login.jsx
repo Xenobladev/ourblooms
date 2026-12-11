@@ -15,7 +15,7 @@ function Login () {
         const { user, loading } = useAuth()
         const navigate = useNavigate()
         if (loading) return <main className=""><p>Loading…</p></main>
-        if (user) return <Navigate to="/account" replace />
+        if (user) return <Link to="/account" replace />
 
         async function handleSubmit(event) {
             event.preventDefault()
@@ -60,7 +60,7 @@ function Login () {
                         <div className = {styles.stuff}>
                             <Link to="/forgotpassword">Forgot your password?</Link>
                             <Link to="/signup">Don't have an account? Sign up</Link>
-                            <Link to="/account"><button className = {styles.loginbutton}>Login</button></Link>
+                            <button className= {styles.loginbutton} type="submit" disabled={isLoading}>{isLoading ? 'Logging in…' : 'Log in'}</button>
                         </div>
                     </form>
                 </div>
