@@ -1,4 +1,4 @@
-import { supabase } from '../supabaseClient.js'
+import { supabase } from '/supabase/supabase.js'
 
 function unavailable() {
   return { data: null, error: new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.') }
