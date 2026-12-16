@@ -25,8 +25,18 @@ function Account() {
   const fullName = user.user_metadata?.full_name || user.email
   return(
     <>
-    
+    <p>
+      Your OurBlooms account
+      </p>
+      <h1>
+        Welcome, {fullName}
+      </h1>
+    <p>
+      {user.email}
+    </p>
+    {error && <p role="alert">{error}</p>}
+    <button type="button" onClick={handleLogOut} disabled={isLoading}>{isLoading ? 'Logging out…' : 'Log out'}</button>
     </>
   )
-
+}
 export default Account

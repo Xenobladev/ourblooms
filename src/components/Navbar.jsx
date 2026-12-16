@@ -1,6 +1,6 @@
 import i1 from '../assets/close.png'
 import i2 from '../assets/hamburger.png'
-import { NavLink } from "react-router"
+import { NavLink } from "react-router-dom"
 import { useState } from 'react'
 import '../styles/Navbar.css'
 

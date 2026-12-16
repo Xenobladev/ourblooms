@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '../supabaseClient.js'
+import { createElement, useEffect, useState } from 'react'
+import { supabase } from '../../supabase/supabase.js'
 import { AuthContext } from './authContextValue.js'
 
 export function AuthProvider({ children }) {
@@ -30,5 +30,9 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  return <AuthContext.Provider value={{ user, loading, isPasswordRecovery }}>{children}</AuthContext.Provider>
+  return createElement(
+    AuthContext.Provider,
+    { value: { user, loading, isPasswordRecovery } },
+    children,
+  )
 }
