@@ -32,11 +32,11 @@ function Login() {
     return(
         <div className = {styles.bg}>
             <div className = {styles.centered}>
-                <div className = {styles.logincard}>
-                    <form className = {styles.loginform} onSubmit = {handleSubmit}>
+                <div className = {styles.forgotpasswordcard}>
+                    <form className = {styles.forgotpasswordform} onSubmit = {handleSubmit}>
                         <h1 className = {styles.heading1}>Login</h1>
                         <label htmlFor="email">Email</label>
-                        <input className = {styles.logininput} 
+                        <input className = {styles.forgotpasswordinput} 
                             id="email"
                             name = "Email"
                             type="email"
@@ -45,7 +45,7 @@ function Login() {
                             onChange={(event) => setEmail(event.target.value)}
                         />
                         <label htmlFor="password">Password</label>
-                        <input className = {styles.logininput} 
+                        <input className = {styles.forgotpasswordinput} 
                             id="password"
                             name="password"
                             type="password"
@@ -54,9 +54,9 @@ function Login() {
                             onChange={(event) => setPassword(event.target.value)}
                         />
                         <div className = {styles.stuff}>
-                            <Link to="/forgotpassword">Forgot your password?</Link>
+                            <Link to="/forgot-password">Forgot your password?</Link>
                             <Link to="/signup">Don't have an account? Sign up</Link>
-                            <button className= {styles.loginbutton} type="submit" disabled={isLoading}>{isLoading ? 'Logging in…' : 'Log in'}</button>
+                            <button className= {styles.forgotpasswordbutton} type="submit" disabled={isLoading}>{isLoading ? 'Logging in…' : 'Log in'}</button>
                         </div>
                     </form>
                 </div>

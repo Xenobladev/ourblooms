@@ -50,8 +50,8 @@ function ResetPassword () {
                         <form className = {styles.forgotpasswordform} onSubmit={handleSubmit} noValidate>
                             <label htmlFor="new-password">New password</label><input id="new-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                             <label htmlFor="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-                            {message && <p className={`auth-message ${updated ? 'auth-success' : 'auth-error'}`} role={updated ? 'status' : 'alert'}>{message}</p>}
-                            {!updated && <button className="auth-button" type="submit" disabled={isLoading}>{isLoading ? 'Updating password…' : 'Update password'}</button>}
+                            {message && <p>{message}</p>}
+                            {!updated && <button className={styles.forgotpasswordbutton} type="submit" disabled={isLoading}>{isLoading ? 'Updating password…' : 'Update password'}</button>}
                         </form>
                     </div>
                 </div>

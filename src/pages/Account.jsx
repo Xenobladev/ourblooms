@@ -2,6 +2,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../context/useAuth.js'
 import { logOut } from '../services/auth.js'
+import styles from '../styles/Account.module.css'
 
 function Account() {
   const { user, loading } = useAuth()
@@ -25,17 +26,19 @@ function Account() {
   const fullName = user.user_metadata?.full_name || user.email
   return(
     <>
-    <p>
-      Your OurBlooms account
-      </p>
-      <h1>
-        Welcome, {fullName}
+    <div className = {styles.bg}>
+      <h1 className = "display2">
+        Your OurBlooms account
       </h1>
-    <p>
-      {user.email}
-    </p>
-    {error && <p role="alert">{error}</p>}
-    <button type="button" onClick={handleLogOut} disabled={isLoading}>{isLoading ? 'Logging out…' : 'Log out'}</button>
+        <h3 className = {styles.heading3}>
+          Welcome, {fullName}
+        </h3>
+      <p className = "caption1">
+        Email: {user.email}
+      </p>
+      {error && <p role="alert">{error}</p>}
+      <button className= {styles.accountbutton} type="button" onClick={handleLogOut} disabled={isLoading}>{isLoading ? 'Logging out…' : 'Log out'}</button>
+    </div>
     </>
   )
 }

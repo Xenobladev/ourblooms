@@ -28,11 +28,11 @@ function ForgotPassword (){
         <div className={styles.bg}>
             <div className={styles.centered}>
                 <div className={styles.forgotpasswordcard}>
-                    <form onSubmit={handleSubmit}>
+                    <form className = {styles.forgotpasswordcard} onSubmit={handleSubmit}>
                         <label htmlFor="forgot-email">Email</label><input id="forgot-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
                         {message && <p className="auth-message auth-success" role="status">{message}</p>}
-                        <button className="auth-button" type="submit" disabled={isLoading}>{isLoading ? 'Sending link…' : 'Send reset link'}</button>
-                        <p className="auth-switch"><Link to="/login">Back to log in</Link></p>
+                        <button className= {styles.forgotpasswordbutton} type="submit" disabled={isLoading}>{isLoading ? 'Sending link…' : 'Send reset link'}</button>
+                        <p><Link to="/login">Back to log in</Link></p>
                     </form>
                 </div>
             </div>
