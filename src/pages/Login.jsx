@@ -32,11 +32,11 @@ function Login() {
     return(
         <div className = {styles.bg}>
             <div className = {styles.centered}>
-                <div className = {styles.forgotpasswordcard}>
-                    <form className = {styles.forgotpasswordform} onSubmit = {handleSubmit}>
+                <div className = {styles.logincard}>
+                    <form className = {styles.loginform} onSubmit = {handleSubmit}>
                         <h1 className = {styles.heading1}>Login</h1>
                         <label htmlFor="email">Email</label>
-                        <input className = {styles.forgotpasswordinput} 
+                        <input className = {styles.logininput} 
                             id="email"
                             name = "Email"
                             type="email"
@@ -45,7 +45,7 @@ function Login() {
                             onChange={(event) => setEmail(event.target.value)}
                         />
                         <label htmlFor="password">Password</label>
-                        <input className = {styles.forgotpasswordinput} 
+                        <input className = {styles.logininput} 
                             id="password"
                             name="password"
                             type="password"
@@ -56,7 +56,7 @@ function Login() {
                         <div className = {styles.stuff}>
                             <Link to="/forgot-password">Forgot your password?</Link>
                             <Link to="/signup">Don't have an account? Sign up</Link>
-                            <button className= {styles.forgotpasswordbutton} type="submit" disabled={isLoading}>{isLoading ? 'Logging in…' : 'Log in'}</button>
+                            <button className= {styles.loginbutton} type="submit" disabled={isLoading}>{isLoading ? 'Logging in…' : 'Log in'}</button>
                         </div>
                     </form>
                 </div>
